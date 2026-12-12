@@ -14,6 +14,8 @@ Change Log の形式は [Keep a Changelog](http://keepachangelog.com/) に従い
 
 ### Removed
 
+- [#170](https://github.com/yamat47/japanese_address_parser/pull/170) Drop support for Ruby 3.2. The gem now requires Ruby 3.3 or later([@yamat47](https://github.com/yamat47))
+
 ### Fixed
 
 ### Security
