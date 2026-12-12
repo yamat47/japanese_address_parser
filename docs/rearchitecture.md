@@ -291,7 +291,7 @@ module JapaneseAddressParser
 end
 ```
 
-README 冒頭と CHANGELOG の各リリース記述にも同じ情報を明記する。
+README 冒頭にも同じ情報を明記する。
 
 ### 10.2 自動化
 
@@ -311,7 +311,6 @@ README 冒頭と CHANGELOG の各リリース記述にも同じ情報を明記�
 3. 差分を Ruby に逐語翻訳
 4. JS の対応テストが追加・変更されていれば合わせて移植
 5. `UPSTREAM_VERSION` / `UPSTREAM_COMMIT_SHA` を更新
-6. CHANGELOG に追記
 
 ## 11. 移行パス（v3.x gem → v4.0.0）
 
