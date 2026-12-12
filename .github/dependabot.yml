@@ -9,6 +9,15 @@ updates:
     # A security update does not wait for it.
     cooldown:
       default-days: 7
+    # steep from 2.1.0 and typeprof from 0.30.0 require Ruby 3.3. The one Gemfile.lock also has
+    # to resolve on Ruby 3.2, which the gemspec and the CI matrix still support, so Dependabot
+    # resolves on 3.2, cannot lock either, and ends every run with an error. Remove both entries
+    # when required_ruby_version moves to 3.3.
+    ignore:
+      - dependency-name: "steep"
+        versions: [">= 2.1.0"]
+      - dependency-name: "typeprof"
+        versions: [">= 0.30.0"]
     groups:
       bundler-dependencies:
         patterns:
