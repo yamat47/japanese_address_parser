@@ -16,7 +16,7 @@ require_relative 'lib/japanese_address_parser/version'
 
   spec.metadata['homepage_uri'] = spec.homepage
   spec.metadata['source_code_uri'] = 'https://github.com/yamat47/japanese_address_parser'
-  spec.metadata['changelog_uri'] = 'https://github.com/yamat47/japanese_address_parser/blob/main/CHANGELOG.md'
+  spec.metadata['changelog_uri'] = 'https://github.com/yamat47/japanese_address_parser/releases'
 
   # Specify which files should be added to the gem when it is released.
   # The `git ls-files -z` loads the files in the RubyGem that have been added into git.
