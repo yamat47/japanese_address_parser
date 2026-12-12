@@ -5,11 +5,9 @@ on:
   push:
     branches:
       - main
-      - rearchitecture
   pull_request:
     branches:
       - main
-      - rearchitecture
   workflow_dispatch:
 
 jobs:

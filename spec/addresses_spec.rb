@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Port of test/addresses/addresses.test.ts。addresses.csv の全行を JapaneseAddressParser.call で検証する全件 diff テスト。
-# 上流同様ライブ CDN を叩く（working_agreement §1-8、:upstream_port）。上流はリトライ/キャッシュ無し
+# 上流同様ライブ CDN を叩く（docs/architecture.md 方針8、:upstream_port）。上流はリトライ/キャッシュ無し
 # （concurrency: 4 で直叩き）なので本移植も対策を入れず逐次でライブ CDN を叩く。
 #
 # level 0-3 も level 8（rsdt/chiban）も全行アクティブで、上流 normalize と同値になることを検証する。

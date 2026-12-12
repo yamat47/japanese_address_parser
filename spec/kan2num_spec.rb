@@ -29,7 +29,7 @@ require 'japanese_address_parser/kan2num'
     end
 
     # 上流挙動の忠実移植: kan2num は文脈を見ないため '千代田' の '千' も数値化する。
-    # 「改善しない」(working_agreement §3-2) を固定するケース。
+    # 「改善しない」(docs/upstream.md 移植ルール2) を固定するケース。
     it 'faithfully converts kanji numerals even inside place names (upstream behaviour)' do
       expect(described_class.call('千代田区')).to(eq('1000代田区'))
     end

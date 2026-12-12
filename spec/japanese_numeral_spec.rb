@@ -107,7 +107,7 @@ require 'japanese_address_parser/japanese_numeral'
     end
   end
 
-  # Ruby 固有の確認（Onigmo vs V8 差異の初期検出ポイント。working_agreement §3-4）。
+  # Ruby 固有の確認（Onigmo vs V8 差異の初期検出ポイント。docs/upstream.md 移植ルール4）。
   describe 'Ruby-specific behaviour' do
     it 'treats the internal zen2han as digit-only (full-width letters are not converted)' do
       # utils.ts のローカル zen2han は ０-９ のみ対象。英字混じりは別経路（NaN）で TypeError になる。
@@ -118,7 +118,7 @@ require 'japanese_address_parser/japanese_numeral'
     it 'reproduces V8 greedy matching for the empty-capable pattern (not Onigmo first-empty)' do
       # 上流の正規表現は空文字マッチを許す。V8 は "一" を最長マッチで拾うが、素朴な Onigmo
       # マッチは選択肢の先頭（空マッチ）で停止し "一" を取りこぼす。両端アンカー最長マッチで
-      # V8 の出力を再現している（working_agreement §3-4 / 設計書 §9.3）。
+      # V8 の出力を再現している（docs/upstream.md 移植ルール4）。
       expect(described_class.find_kanji_numbers('道玄坂一丁目')).to(eq(['一']))
     end
   end

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Rich value object exposed by the v4 public API.
-# Ruby-original enrichment layer over the faithful NormalizeResult (working_agreement §1-3).
+# Ruby-original enrichment layer over the faithful NormalizeResult (docs/architecture.md 方針3).
 # 供給元: NormalizeResult#metadata.city（SingleCity VO）。
 
 require 'japanese_address_parser/normalize_result_point'

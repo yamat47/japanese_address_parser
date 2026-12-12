@@ -8,7 +8,7 @@ module JapaneseAddressParser
   module PatchAddr
     # JS の addrPatches。pattern は上流では '^字?家[6六]' のように `^` 始端アンカーを使う。
     # JS の `^`（m フラグ無し）は「文字列先頭」を指すが、Ruby の `^` は「行頭」を指すため、
-    # 文字列先頭の意味を保つには `\A` へ翻訳する必要がある（working_agreement §3-4 の
+    # 文字列先頭の意味を保つには `\A` へ翻訳する必要がある（docs/upstream.md 移植ルール4 の
     # JS↔Onigmo 差異。挙動の忠実性を優先し `^` → `\A` と訳す）。
     ADDR_PATCHES = [
       { pref: '香川県', city: '仲多度郡まんのう町', town: '勝浦', pattern: '\A字?家[6六]', result: '家六' },

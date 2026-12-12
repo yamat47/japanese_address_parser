@@ -41,7 +41,7 @@ module JapaneseAddressParser
     # 上流 main-node.ts は `'normalize-japanese-addresses/0.1 (+https://github.com/geolonia/...)'`
     # を送る。しかし本 gem は上流 JS とは別の Ruby 実装であり、配信元（japanese-addresses-v2 の
     # CDN）から見たクライアントを正確に名乗るべきなので、**あえて本 gem を名乗る**ように変更している。
-    # これは working_agreement §3-1（文字列の逐語コピー）の意図的な例外であり、§3-2 の「改善しない」
+    # これは docs/upstream.md 移植ルール1（文字列の逐語コピー）の意図的な例外であり、移植ルール2 の「改善しない」
     # にも抵触しない（ネットワーク上の自己申告であって正規化ロジックではない）。
     # 将来の忠実移植レビュー（/simplify 等）でこれを上流の文字列へ「戻さない」こと。
     USER_AGENT = "japanese_address_parser/#{::JapaneseAddressParser::VERSION} (+#{HOMEPAGE_URL})".freeze
@@ -66,7 +66,7 @@ module JapaneseAddressParser
         # http(s)/file 以外のスキームは上流同様に拒否する（JS: throw `Unknown URL schema: ...`）。
         raise(::ArgumentError, "Unknown URL schema: #{url[/\A[a-zA-Z][a-zA-Z0-9+.\-]*/]}:")
       else
-        # スキーム無しのローカルパスも第一級サポートする（working_agreement §1-5。上流 JS には無い）。
+        # スキーム無しのローカルパスも第一級サポートする（docs/architecture.md 方針5。上流 JS には無い）。
         # file:// と同様に ? 以降のクエリを除いてから読む。
         read_file(strip_query(url), offset, length)
       end

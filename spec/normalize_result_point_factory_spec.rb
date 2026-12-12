@@ -33,7 +33,7 @@ require 'japanese_address_parser/normalize_result_point'
       expect(described_class.normalize_result_point?(nil)).to(be(false))
       expect(described_class.normalize_result_point?('35.0')).to(be(false))
       # JS↔Ruby のオブジェクトモデル差: JS はプロパティで見るが Ruby はメソッド応答で見るため
-      # Hash（[]アクセス）は対象外（working_agreement §3-4）。
+      # Hash（[]アクセス）は対象外（docs/upstream.md 移植ルール4）。
       expect(described_class.normalize_result_point?({ lat: 35.0, lng: 139.0, level: 3 })).to(be(false))
     end
 

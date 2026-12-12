@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Public entry point.
-# Ruby-original surface over the faithful Normalize core (working_agreement §1-7 / rearchitecture §5.1, §5.3):
+# Ruby-original surface over the faithful Normalize core (docs/architecture.md 方針7):
 #   - 常に Address を返す（未マッチは level 0 の Address。未マッチは失敗ではない）。
 #   - fetch（remote/file）失敗時のみ、call は nil・call! は NormalizeError を raise する。
 
@@ -29,7 +29,7 @@ module JapaneseAddressParser
 
   # 住所文字列を正規化して Address を返す。fetch 失敗時は NormalizeError を raise。
   #
-  # rescue で握るのは唯一の I/O 境界 Fetcher が投げ得る「fetch 失敗」のみ（working_agreement §1-7）:
+  # rescue で握るのは唯一の I/O 境界 Fetcher が投げ得る「fetch 失敗」のみ（docs/architecture.md 方針7）:
   #   SocketError       — DNS 解決不可・接続不可
   #   SystemCallError   — Errno::*（接続拒否、file:// のファイル無し/権限不足 等）
   #   Net::OpenTimeout / Net::ReadTimeout — タイムアウト

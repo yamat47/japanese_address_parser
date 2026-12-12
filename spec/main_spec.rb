@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Port of test/main/main.test.ts (basic tests)。上流同様ライブ CDN を叩く（working_agreement §1-8）。
+# Port of test/main/main.test.ts (basic tests)。上流同様ライブ CDN を叩く（docs/architecture.md 方針8）。
 # level 8（rsdt）ケースを含め全ケースを検証する。比較は assertMatchCloseTo 相当の match_close_to。
 
 require 'japanese_address_parser'

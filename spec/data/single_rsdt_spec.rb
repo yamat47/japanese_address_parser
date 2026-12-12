@@ -27,7 +27,7 @@ require 'japanese_address_parser/data/single_rsdt'
     end
 
     # JS の filter(Boolean) は空文字も除外する。Ruby では "" は truthy なので compact では
-    # 落ちず、忠実移植のために明示的に除外している（upstream_mapping.md §2 の compact 案との差異）。
+    # 落ちず、忠実移植のために明示的に除外している。
     it 'drops empty-string parts as JS filter(Boolean) does (not merely nil)' do
       rsdt = described_class.new(blk_num: '', rsdt_num: '8', rsdt_num2: '', point: nil)
       expect(rsdt.rsdt_to_string).to(eq('8'))

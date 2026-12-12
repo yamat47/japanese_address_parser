@@ -1,95 +1,45 @@
-# CLAUDE.md
+# japanese_address_parser
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+A Ruby gem that normalizes Japanese addresses. Its core is a file-by-file port of the JavaScript
+library `@geolonia/normalize-japanese-addresses` (v3), and it fetches the address data at run
+time. Nothing here runs on Node.js.
 
-## 🚧 v4.0.0 リアーキテクチャ進行中
+## Where things are written
 
-このリポジトリは現在、Node.js / `schmooze` 依存を撤去し `@geolonia/normalize-japanese-addresses` v3.1.3 を Ruby に逐語移植する **v4.0.0 リアーキテクチャ**を進めている（作業ブランチ `rearchitecture`）。
+- `README.md`: how the gem is used.
+- `CONTRIBUTING.md`: setup, the checks to run, how a pull request is titled.
+- `docs/architecture.md`: the design policies, the layers under `lib/`, how data is fetched and
+  cached, how the tests are organized.
+- `docs/upstream.md`: the rules of porting, the steps for taking a new upstream version, and the
+  table of upstream files against Ruby files.
+- `docs/releasing.md`: labels, version numbers, and the release steps.
 
-**リアーキテクチャ関連の作業を行う場合は、まず `docs/working_agreement.md` を読むこと。** そこを起点に:
-- `docs/working_agreement.md` — 運用ルール・確定方針・上流の読み方（最初に読む）
-- `docs/milestones.md` — 作業単位 M0〜M10（未チェックの最若番が次の作業）
-- `docs/rearchitecture.md` — 設計の真実源
-- `docs/upstream_mapping.md` — JS → Ruby 逐語移植対応表
+Comments in the code cite these documents by number ("方針3" is a policy in
+`docs/architecture.md`, "移植ルール4" a rule in `docs/upstream.md`). Keep the numbers when you
+edit either list.
 
-以下の「Project Overview」「Architecture Overview」は**現行（v3.x・schmooze ベース）**の記述であり、リアーキ完了（M9）時に刷新される。
+## Rules
 
-## Project Overview
+- A file that starts with `# Port of:` is a translation of the upstream file named there. Do not
+  refactor it, rename things in it, or fix what looks wrong: it has to keep returning what the
+  upstream returns. Read the rules in `docs/upstream.md` before changing one.
+- What is written for Ruby and has no upstream is the public API layer
+  (`lib/japanese_address_parser.rb`, `address.rb`, `prefecture.rb`, `city.rb`, `town.rb`) and
+  `exceptions.rb`, `upstream.rb`, `version.rb`.
+- The policies in `docs/architecture.md` are decided. When a task cannot be done without going
+  against one, stop and ask the owner. A change of policy starts as a pull request to that
+  document.
+- Look up what the documents, the code, or the upstream repository can answer. Ask the owner
+  what they cannot: how a behaviour should be read, a trade-off nobody has made yet.
+- `bundle exec rspec` sends requests to `japanese-addresses-v2.geoloniamaps.com`, so it needs
+  network access, and it can fail because the published data changed. When a spec you did not
+  touch fails, run it on `main` before looking for the cause in your change.
+- Before calling a change done, run `bundle exec rspec`, `bundle exec rubocop` and
+  `bundle exec steep check`.
+- Commit and push only when the owner asks.
 
-JapaneseAddressParser is a Ruby gem that parses Japanese addresses using the geolonia/normalize-japanese-addresses library. It requires Node.js to run as it bridges Ruby and JavaScript through the `schmooze` gem.
+## Language
 
-## Common Development Commands
-
-### Testing
-```bash
-# Run all tests
-bundle exec rspec
-
-# Run a specific test file
-bundle exec rspec spec/japanese_address_parser_spec.rb
-
-# Run tests with a specific line number
-bundle exec rspec spec/japanese_address_parser_spec.rb:42
-```
-
-### Linting and Type Checking
-```bash
-# Run RuboCop
-bundle exec rubocop
-
-# Run RuboCop with auto-fix
-bundle exec rubocop -a
-
-# Run Steep type checker
-bundle exec steep check
-
-# Run all default tasks (RSpec + RuboCop)
-bundle exec rake
-```
-
-### Development Tasks
-```bash
-# Update parsed CSV data from geolonia/japanese-addresses
-bundle exec rake japanese_address_parser:parse_csv
-
-# Open interactive console
-bin/console
-
-# Setup development environment
-bin/setup
-```
-
-## Architecture Overview
-
-### Core Components
-
-1. **Address Normalization** (`lib/japanese_address_parser/address_normalizer.rb`)
-   - Uses JavaScript via `schmooze` gem to call normalize-japanese-addresses
-   - Handles the bridge between Ruby and Node.js
-
-2. **Address Parsing** (`lib/japanese_address_parser/address_parser.rb`)
-   - Parses normalized addresses into Prefecture, City, and Town models
-   - Uses CSV data stored in `lib/japanese_address_parser/data/`
-
-3. **Data Management**
-   - CSV files in `data/` directory contain Japanese address information
-   - Organized by prefecture and municipality codes
-   - Updated via `rake japanese_address_parser:parse_csv`
-
-### Testing Structure
-
-- Uses RSpec with FactoryBot for test data generation
-- Test data stored in YAML files under `spec/japanese_address_parser_spec/`
-- Parallel test execution in CI (10 nodes)
-
-### Type System
-
-- Uses Steep for static type checking
-- RBS type signatures in `/sig/` directory
-- TypeProf configuration available
-
-### JavaScript Integration
-
-- Node modules required for address normalization
-- JavaScript files located in `/js/` directory
-- Managed through the schmooze gem bridge
+The README, the documents under `docs/` and the comments in the code are in Japanese. Commit
+messages and pull request titles are in English, with a Conventional Commits type. A pull
+request body keeps the Japanese template and adds its own text in English.

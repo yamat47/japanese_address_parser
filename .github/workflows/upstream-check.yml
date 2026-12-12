@@ -60,13 +60,7 @@ jobs:
         - 最新: \`${LATEST}\`
         - 変更点（compare / release）を確認: https://github.com/geolonia/normalize-japanese-addresses/releases
 
-        ## 翻訳チェックリスト
-
-        1. \`docs/upstream_mapping.md\` の対応表で、変更された JS ファイル → Ruby 移植先を逆引きする。
-        2. 変更ファイルごとに逐語移植（\`docs/working_agreement.md\` §3。正規表現は文字列レベルでコピー、\`^\`/\`\$\` は \`\\\\A\`/\`\\\\z\` に翻訳）。
-        3. \`lib/japanese_address_parser/upstream.rb\` の \`UPSTREAM_VERSION\` / \`UPSTREAM_COMMIT_SHA\` を更新する。
-        4. 各ファイル先頭の移植元 URL の sha を更新する。
-        5. \`bundle exec rspec\` / \`bundle exec rubocop\` / \`bundle exec steep check\` を green にする。
+        取り込みの手順は \`docs/upstream.md\` の「新しいバージョンを取り込む」にあります。
 
         _このissueは \`.github/workflows/upstream-check.yml\` により自動作成されました。_
         EOF

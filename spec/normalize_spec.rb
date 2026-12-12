@@ -2,9 +2,9 @@
 
 require 'japanese_address_parser/normalize'
 
-# 上流（main.test.ts）同様、既定エンドポイント＝ライブ CDN を叩く（working_agreement §1-8）。
-# 注: 緯度経度の厳密一致は検証しない。point.level（座標の正確さ）と pref/city/town/other のみ確認し、
-#     座標の近似一致マッチャ整備と緯度経度検証は M7 で行う。
+# 上流（main.test.ts）同様、既定エンドポイント＝ライブ CDN を叩く（docs/architecture.md 方針8）。
+# 注: 緯度経度は検証しない。point.level（座標の正確さ）と pref/city/town/other のみ確認する。
+#     緯度経度は main_spec / addresses_spec が近似一致マッチャで検証する。
 ::RSpec.describe(::JapaneseAddressParser::Normalize, :upstream_port) do
   describe '.call' do
     let(:address) { '神奈川県横浜市港北区大豆戸町１７番地１１' }
