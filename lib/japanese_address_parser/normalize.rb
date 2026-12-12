@@ -2,8 +2,7 @@
 
 # Port of: https://github.com/geolonia/normalize-japanese-addresses/blob/49c1ae4be9d2ba353b86eaf40fd7eb12a1269f3e/src/normalize.ts
 # Upstream: @geolonia/normalize-japanese-addresses v3.1.3
-#   normalize（level 0-3、option.level <= 3 の早期 return まで）と normalizeTownName。
-#   level 8（normalizeAddrPart）は M8 で追加する。公開 API（JapaneseAddressParser.call）化は M6。
+#   normalize、normalizeTownName、normalizeAddrPart。
 
 require 'japanese_address_parser/normalize_helpers'
 require 'japanese_address_parser/cache_regexes'
@@ -16,7 +15,7 @@ require 'japanese_address_parser/normalize_result'
 require 'japanese_address_parser/normalize_result_point'
 
 module JapaneseAddressParser
-  # 住所文字列を都道府県・市区町村・町字・番地へ正規化する（level 0-3）。
+  # 住所文字列を都道府県・市区町村・町字・番地へ正規化する。
   module Normalize
     # JS: defaultOption = { level: 8 }
     DEFAULT_LEVEL = 8
@@ -142,7 +141,7 @@ module JapaneseAddressParser
       level_value += 1 if town
 
       # JS: if (option.level <= 3 || level < 3) { return result }
-      # metadata は VO に昇格しない生データの逃がし道（working_agreement §1-3）。
+      # metadata は VO に昇格しない生データの逃がし道（docs/architecture.md 方針3）。
       if level <= 3 || level_value < 3
         return NormalizeResult.new(
           pref: pref ? pref.prefecture_name : nil,

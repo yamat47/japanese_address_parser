@@ -27,7 +27,7 @@ require 'japanese_address_parser/data/single_chiban'
     end
 
     # JS の filter(Boolean) は空文字も除外する。Ruby では "" は truthy なので compact では
-    # 落ちず、忠実移植のために明示的に除外している（upstream_mapping.md §2 の compact 案との差異）。
+    # 落ちず、忠実移植のために明示的に除外している。
     it 'drops empty-string parts as JS filter(Boolean) does (not merely nil)' do
       chiban = described_class.new(prc_num1: '1', prc_num2: '', prc_num3: '3', point: nil)
       expect(chiban.chiban_to_string).to(eq('1-3'))

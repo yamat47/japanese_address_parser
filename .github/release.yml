@@ -1,0 +1,26 @@
+# Headings of the release notes GitHub generates when a release is created.
+# A pull request is listed under the heading its label belongs to.
+# docs/releasing.md says which label a pull request gets.
+changelog:
+  exclude:
+    labels:
+      - release
+  categories:
+    - title: Breaking changes
+      labels:
+        - breaking
+    - title: Features
+      labels:
+        - enhancement
+    - title: Bug fixes
+      labels:
+        - bug
+    - title: Documentation
+      labels:
+        - documentation
+    - title: Dependencies
+      labels:
+        - dependencies
+    - title: Other changes
+      labels:
+        - "*"
