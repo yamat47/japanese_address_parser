@@ -18,7 +18,7 @@ require 'japanese_address_parser/data/single_chiban'
 module JapaneseAddressParser
   # データ取得・キャッシュ・正規表現パターン生成（cacheRegexes.ts）。
   # JS の `^`/`$`（m フラグ無し）は文字列先頭/末尾なので、生成パターンでは `\A`/`\z` に翻訳する
-  # （working_agreement §3-6）。スレッド安全性は考慮しない（§1-6）。
+  # （docs/upstream.md 移植ルール6）。スレッド安全性は考慮しない（docs/architecture.md 方針6）。
   module CacheRegexes
     # 「○○町」の省略エイリアス。JS では SingleMachiAza に originalTown を生やした部分オブジェクト。
     # machi_aza_name は oaza_cho（町を除いた名前）を返す（chome/koaza は持たない）。
@@ -35,7 +35,7 @@ module JapaneseAddressParser
     module_function
 
     # JS: const cache = new LRUCache({ max: currentConfig.cacheSize })
-    # 町字 regex パターンのみ LRU でキャッシュする（working_agreement §1-8）。
+    # 町字 regex パターンと住居表示・地番を LRU でキャッシュする（docs/architecture.md 方針10）。
     def cache
       @cache ||= ::LruRedux::Cache.new(JapaneseAddressParser.config.cache_size)
     end
@@ -53,7 +53,7 @@ module JapaneseAddressParser
     # モジュールレベルのキャッシュをすべて破棄する。
     # JS は test ファイルごとに別プロセスでモジュール状態が新鮮になる（プロセス分離）が、
     # Ruby/RSpec は 1 プロセス共有のため、`japanese_addresses_api` を切り替える際の明示的な
-    # リセット手段を提供する（runtime でデータ源を変えるユーザにも有用。working_agreement §1-6）。
+    # リセット手段を提供する（runtime でデータ源を変えるユーザにも有用。docs/architecture.md 方針6）。
     def reset!
       @cache = nil
       @cached_prefectures = nil
@@ -274,7 +274,7 @@ module JapaneseAddressParser
 
     # --- 内部ヘルパ ---
 
-    # 単純 Hash キャッシュ（全件）。LRU ではない（working_agreement §1-8）。
+    # 単純 Hash キャッシュ（全件）。LRU ではない（docs/architecture.md 方針10）。
     # JS: cachedCityPatterns（pref.code をキーにした市区町村パターンの全件 Hash キャッシュ）
     def cached_city_patterns
       @cached_city_patterns ||= {}

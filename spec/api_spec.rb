@@ -2,8 +2,8 @@
 
 require 'japanese_address_parser'
 
-# 公開エントリ JapaneseAddressParser.call / JapaneseAddressParser.call!（M6）。
-# happy path と未マッチは上流同様ライブ CDN を叩く（working_agreement §1-8、:upstream_port）。
+# 公開エントリ JapaneseAddressParser.call / JapaneseAddressParser.call!。
+# happy path と未マッチは上流同様ライブ CDN を叩く（docs/architecture.md 方針8、:upstream_port）。
 # fetch 失敗の契約（call=nil / call!=raise）は、唯一の I/O 境界である Normalize.call を
 # スタブして決定的に検証する（モジュールキャッシュ・ネットワークに依存させない）。
 ::RSpec.describe(::JapaneseAddressParser) do
@@ -42,7 +42,7 @@ require 'japanese_address_parser'
   describe 'fetch-failure contract (stubbed I/O boundary)' do
     let(:address) { '神奈川県横浜市港北区大豆戸町１７番地１１' }
 
-    # JapaneseAddressParser.call! が「fetch 失敗」として握る代表例外（lib/japanese_address_parser/v4.rb の rescue 一覧に対応）。
+    # JapaneseAddressParser.call! が「fetch 失敗」として握る代表例外（lib/japanese_address_parser.rb の rescue 一覧に対応）。
     # Errno::ECONNREFUSED は SystemCallError のサブクラスを握れることの確認も兼ねる。
     [::SocketError, ::Errno::ECONNREFUSED, ::Net::OpenTimeout, ::Net::ReadTimeout, ::JSON::ParserError].each do |error_class|
       context "when the fetch raises #{error_class}" do
@@ -60,7 +60,7 @@ require 'japanese_address_parser'
     end
 
     context 'when the fetch raises a non-fetch error (programmer/config error)' do
-      # 未知 URL スキーム等の設定/プログラマエラーは握り潰さず伝播させる（§1-7「fetch 失敗時のみ」）。
+      # 未知 URL スキーム等の設定/プログラマエラーは握り潰さず伝播させる（docs/architecture.md 方針7「fetch 失敗時のみ」）。
       before { allow(::JapaneseAddressParser::Normalize).to(receive(:call).and_raise(::ArgumentError, 'Unknown URL schema: ftp:')) }
 
       it '.call! propagates the original error (not NormalizeError)' do

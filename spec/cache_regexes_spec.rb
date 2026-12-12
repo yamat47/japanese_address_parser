@@ -2,7 +2,7 @@
 
 require 'japanese_address_parser/cache_regexes'
 
-# 上流（main.test.ts）同様、既定エンドポイント＝ライブ CDN を叩く（working_agreement §1-8）。
+# 上流（main.test.ts）同様、既定エンドポイント＝ライブ CDN を叩く（docs/architecture.md 方針8）。
 # モジュールのキャッシュはスイート内で共有してネットワーク呼び出しを抑える。
 ::RSpec.describe(::JapaneseAddressParser::CacheRegexes, :upstream_port) do
   let(:api) { described_class.get_prefectures }
@@ -107,5 +107,5 @@ require 'japanese_address_parser/cache_regexes'
     end
   end
 
-  # get_rsdt / get_chiban の実装は spec/v4/cache_regexes_subresource_spec.rb に移した（M8）。
+  # get_rsdt / get_chiban は spec/cache_regexes_subresource_spec.rb で検証する。
 end

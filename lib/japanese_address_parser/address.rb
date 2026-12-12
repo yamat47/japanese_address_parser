@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Public value object returned by the v4 API.
-# Ruby-original enrichment layer over the faithful NormalizeResult (working_agreement §1-3 / rearchitecture §5.2)。
+# Ruby-original enrichment layer over the faithful NormalizeResult (docs/architecture.md 方針3)。
 # JS の NormalizeResult（文字列 pref/city/town）をネストしたリッチ VO に組み替える。
 
 require 'japanese_address_parser/prefecture'
@@ -10,7 +10,7 @@ require 'japanese_address_parser/town'
 
 module JapaneseAddressParser
   # 正規化結果の公開 VO。prefecture/city/town は未判別なら nil（JS 同様、未マッチは失敗ではない）。
-  # metadata は VO に昇格しない生データ（rsdt/chiban 等）の逃がし道（working_agreement §1-3）。
+  # metadata は VO に昇格しない生データ（rsdt/chiban 等）の逃がし道（docs/architecture.md 方針3）。
   Address = ::Data.define(:full_address, :prefecture, :city, :town, :addr, :other, :point, :level, :metadata)
   public_constant :Address
 
