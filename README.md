@@ -14,7 +14,7 @@ Gemfile に次の行を追加して `bundle install` を実行してください
 gem 'japanese_address_parser'
 ```
 
-Ruby 3.2 以降が必要です。
+Ruby 3.3 以降が必要です。
 
 ## 使い方
 
