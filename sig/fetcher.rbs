@@ -14,6 +14,7 @@ module JapaneseAddressParser
 
     HOMEPAGE_URL: String
     USER_AGENT: String
+    URI_PARSER: ::URI::RFC2396_Parser
 
     def self?.fetch: (String input, ?offset: Integer?, ?length: Integer?) -> Response
     def self?.http_request: (String url, Integer? offset, Integer? length) -> Response

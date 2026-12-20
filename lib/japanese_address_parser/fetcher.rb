@@ -47,6 +47,13 @@ module JapaneseAddressParser
     USER_AGENT = "japanese_address_parser/#{::JapaneseAddressParser::VERSION} (+#{HOMEPAGE_URL})".freeze
     public_constant :USER_AGENT
 
+    # パスのエスケープとアンエスケープに使う RFC 2396 のパーサー。
+    # uri 1.x の URI::DEFAULT_PARSER (RFC 3986) の escape と unescape は RFC 2396 のパーサーに委ねるだけで、
+    # 非推奨になった。URI::RFC2396_PARSER は Ruby 3.3.0 に同梱の uri 0.13.0 にはないので、自前で持つ。
+    # required_ruby_version が 3.3.0 を外したら (uri 0.13.1 以降は定義している) URI::RFC2396_PARSER に替える。
+    URI_PARSER = ::URI::RFC2396_Parser.new
+    private_constant :URI_PARSER
+
     module_function
 
     # JS: fetchOrReadFile(input, options) — `__internals.fetch = fetchOrReadFile`
@@ -61,7 +68,7 @@ module JapaneseAddressParser
         http_request(url, offset, length)
       elsif url.start_with?('file://')
         # JS: decodeURI(fileURL.pathname)。file:// を剥がし、? 以降のクエリを除いてパーセントデコードする。
-        read_file(::URI::DEFAULT_PARSER.unescape(strip_query(url.sub(%r{\Afile://}, ''))), offset, length)
+        read_file(URI_PARSER.unescape(strip_query(url.sub(%r{\Afile://}, ''))), offset, length)
       elsif url.match?(%r{\A[a-zA-Z][a-zA-Z0-9+.\-]*://})
         # http(s)/file 以外のスキームは上流同様に拒否する（JS: throw `Unknown URL schema: ...`）。
         raise(::ArgumentError, "Unknown URL schema: #{url[/\A[a-zA-Z][a-zA-Z0-9+.\-]*/]}:")
@@ -75,7 +82,7 @@ module JapaneseAddressParser
     # JS: requestHandlers.http
     def http_request(url, offset, length)
       # 日本語等の非 ASCII を含むパスを new URL 相当にエンコードしてから解析する。
-      uri = ::URI.parse(::URI::DEFAULT_PARSER.escape(url))
+      uri = ::URI.parse(URI_PARSER.escape(url))
       # JS: if (config.geoloniaApiKey) fileURL.search = `?geolonia-api-key=${...}`
       uri.query = "geolonia-api-key=#{JapaneseAddressParser.config.geolonia_api_key}" if JapaneseAddressParser.config.geolonia_api_key
 
