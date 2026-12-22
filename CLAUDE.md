@@ -14,6 +14,9 @@ time. Nothing here runs on Node.js.
   table of upstream files against Ruby files.
 - `docs/releasing.md`: labels, version numbers, and the release steps.
 
+The skills under `.claude/skills/` are installed from yamat47/github-toolkit and updated by
+`.github/workflows/update-skills.yml`. Do not edit them here.
+
 Comments in the code cite these documents by number ("方針3" is a policy in
 `docs/architecture.md`, "移植ルール4" a rule in `docs/upstream.md`). Keep the numbers when you
 edit either list.
@@ -41,5 +44,5 @@ edit either list.
 ## Language
 
 The README, the documents under `docs/` and the comments in the code are in Japanese. Commit
-messages and pull request titles are in English, with a Conventional Commits type. A pull
+messages and pull request titles are in English, with no Conventional Commits type. A pull
 request body keeps the Japanese template and adds its own text in English.
