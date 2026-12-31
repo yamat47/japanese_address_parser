@@ -15,7 +15,7 @@ Edit `.env` to set your desired versions:
 
 ```bash
 # Ruby version
-RUBY_VERSION=3.4
+RUBY_VERSION=4.1
 
 # Node.js version (major version)
 NODE_VERSION=20
