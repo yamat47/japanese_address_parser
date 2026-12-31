@@ -6,7 +6,7 @@ services:
       context: ..
       dockerfile: .devcontainer/Dockerfile
       args:
-        RUBY_VERSION: ${RUBY_VERSION:-3.4}
+        RUBY_VERSION: ${RUBY_VERSION:-4.1}
         NODE_VERSION: ${NODE_VERSION:-20}
     volumes:
       - ..:/workspace:cached
